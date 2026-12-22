@@ -1,0 +1,5 @@
+### Plugin Information ###
+plugin.name=MCP Server (AI Bridge)
+plugin.description=Exposes a local Model Context Protocol (MCP) Streamable HTTP server on 127.0.0.1:8765 so AI assistants can inspect, edit, and control TuxGuitar live.
+plugin.author=tuxguitar-mcp contributors
+plugin.version=0.1.0

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>app.tuxguitar.mcp</groupId>
+    <artifactId>tuxguitar-mcp</artifactId>
+    <version>0.1.0</version>
+    <packaging>jar</packaging>
+
+    <name>TuxGuitar MCP Plugin</name>
+    <description>Model Context Protocol (MCP) server plugin for TuxGuitar 2.x allowing AI assistants to inspect, compose, edit, and play tabs live.</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>11</maven.compiler.release>
+        <!-- Override with -Dtuxguitar.lib.dir=/path/to/tuxguitar/lib -->
+        <tuxguitar.lib.dir>/Applications/tuxguitar-2.0.1-macosx-swt-cocoa-x86_64.app/Contents/MacOS/lib</tuxguitar.lib.dir>
+    </properties>
+
+    <dependencies>
+        <!-- Provided by TuxGuitar 2.x at runtime; zero external runtime dependencies -->
+        <dependency>
+            <groupId>app.tuxguitar</groupId>
+            <artifactId>tuxguitar-lib</artifactId>
+            <version>2.0.1</version>
+            <scope>system</scope>
+            <systemPath>${tuxguitar.lib.dir}/tuxguitar-lib.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>app.tuxguitar</groupId>
+            <artifactId>tuxguitar-editor-utils</artifactId>
+            <version>2.0.1</version>
+            <scope>system</scope>
+            <systemPath>${tuxguitar.lib.dir}/tuxguitar-editor-utils.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>app.tuxguitar</groupId>
+            <artifactId>tuxguitar</artifactId>
+            <version>2.0.1</version>
+            <scope>system</scope>
+            <systemPath>${tuxguitar.lib.dir}/tuxguitar.jar</systemPath>
+        </dependency>
+
+        <!-- Test-only dependency (never bundled in tuxguitar-mcp.jar) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>tuxguitar-mcp</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <Implementation-Title>${project.name}</Implementation-Title>
+                            <Implementation-Version>${project.version}</Implementation-Version>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
